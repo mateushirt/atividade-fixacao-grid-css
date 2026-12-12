@@ -1,0 +1,20 @@
+.cardapio {
+	/* A terceira coluna não requer tamanho fixo, pois 1) irá ocupar o restante que sobrou de 2fr+3fr; e 2) seu conteúdo não é tão extenso */
+	/* Desafio extra: */
+	grid-template-columns: 2fr 3fr auto;
+	column-gap: 32px;
+	display: grid;
+	row-gap: 18px;
+
+	& .titulo {
+		background-color: var(--content-primary-color);
+		grid-column: 1 / -1;
+		padding: 8px 15px;
+	}
+
+	& .preco {
+		color: var(--content-primary-color);
+		justify-self: end;
+		font-style: italic;
+	}
+}
