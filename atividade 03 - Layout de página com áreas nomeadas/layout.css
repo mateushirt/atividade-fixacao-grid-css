@@ -1,0 +1,48 @@
+.pagina {
+	min-height: 100vh;
+
+	grid-template-columns: 200px 1fr 160px;
+	grid-template-areas:
+		"cab cab cab"
+		"men con anu"
+		"rod rod rod";
+	display: grid;
+	gap: 10px;
+
+	& * {
+		align-content: center;
+		text-align: center;
+		font-weight: bold;
+		font-size: 15px;
+	}
+
+	& .cabecalho {
+		background-color: var(--content-primary-color);
+		grid-area: cab;
+	}
+
+	& .menu {
+		background-color: var(--content-secondary-color);
+		grid-area: men;
+	}
+
+	& .conteudo {
+		background-color: var(--content-primary-color);
+		grid-area: con;
+	}
+
+	& .anuncios {
+		background-color: var(--content-tertiary-color);
+		grid-area: anu;
+	}
+
+	& .rodape {
+		background-color: var(--content-secondary-color);
+		grid-area: rod;
+	}
+	
+	@media (max-width: 700px) {
+		grid-template-areas: "cab" "men" "con" "anu" "rod";
+		grid-template-columns: 1fr;
+	}
+}

@@ -3,8 +3,10 @@
 	box-sizing: border-box;
 
 	--backgroud-color: #111;
-	--foreground-color: #F0F0F0;
+	--foreground-color: #f0f0f0;
 	--content-primary-color: #675fd8;
+	--content-secondary-color: #dc143c;
+	--content-tertiary-color: #3ca033;
 	
 	& body {
 		background-color: var(--backgroud-color);
