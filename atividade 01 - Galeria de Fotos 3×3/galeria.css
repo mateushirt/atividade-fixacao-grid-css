@@ -1,0 +1,17 @@
+.galeria {
+	/* Desafio extra: mudar o repeat(3, 1fr) para repeat(4, 1fr) */
+	grid-template-columns: repeat(3, 1fr);
+	display: grid;
+	width: 80vw;
+	gap: 12px;
+
+	& .foto {
+		background-color: var(--content-primary-color);
+		align-content: center;
+		border-radius: 10px;
+		text-align: center;
+		font-weight: bold;
+		font-size: 35px;
+		height: 120px;
+	}
+}
