@@ -1,0 +1,23 @@
+.galeria {
+	/* Ao alterar o auto-fit por auto-fill, é possível notar que, ao ter poucos elementos, o auto-fill tenta ocupar todo o espaço do elemento pai, esticando os elementos filho, enquanto o auto-fit apenas os coloca lá quando houver espaço, sem os esticar */
+	margin-bottom: 28px;
+	/* grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); */
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	display: grid;
+	gap: 14px;
+
+	& .cartao {
+		align-content: center;
+		text-align: center;
+		font-weight: bold;
+		font-size: 15px;
+		height: 160px;
+		border-radius: 10px;
+
+		&:first-child { grid-column: span 2; }
+	}
+
+	&:nth-child(1) .cartao { background-color: var(--content-primary-color); }
+	&:nth-child(2) .cartao { background-color: var(--content-secondary-color); }
+	&:nth-child(3) .cartao { background-color: var(--content-tertiary-color); }
+}
