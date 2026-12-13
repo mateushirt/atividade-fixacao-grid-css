@@ -1,0 +1,44 @@
+.calendario {	
+	& .semana,
+	& .dias {
+		grid-template-columns: repeat(7, 1fr);
+		grid-auto-rows: 64px;
+		display: grid;
+		gap: 6px;
+	}
+	
+	& .semana * {
+		background-color: var(--content-primary-color);
+		align-content: center;
+		text-align: center;
+		font-weight: bold;
+		height: 32px;
+	}
+
+	& .dia {
+		outline: 1px solid var(--content-primary-color);
+		align-content: center;
+		outline-offset: -1px;
+		text-align: center;
+
+		&:first-child { grid-column-start: 4; }
+		
+		&.hoje {
+			background-color: var(--content-primary-color);
+			font-weight: bolder;
+		}
+	}
+
+	/* Desafio extra */
+	& .semana span:first-child,
+	& .dia:nth-child(7n - 2) {
+		background-color: var(--content-secondary-color);
+		outline: none;
+	}
+
+	& .semana span:last-child,
+	& .dia:nth-child(7n + 4) {
+		background-color: var(--content-tertiary-color);
+		outline: none;
+	}
+}

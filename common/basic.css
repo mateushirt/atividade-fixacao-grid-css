@@ -1,13 +1,14 @@
-:root {
+:root {	
 	font-family: Arial, Helvetica, sans-serif;
-	box-sizing: border-box;
-
+	
 	--backgroud-color: #111;
 	--foreground-color: #f0f0f0;
 	--content-primary-color: #675fd8;
 	--content-secondary-color: #dc143c;
 	--content-tertiary-color: #3ca033;
 	
+	& * { box-sizing: border-box; }
+
 	& body {
 		background-color: var(--backgroud-color);
 		color: var(--foreground-color);
