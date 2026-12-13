@@ -1,0 +1,66 @@
+.cadastro {
+	/* grid-template-columns: repeat(2, 1fr); */
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Desafio extra */
+	align-items: start;
+	column-gap: 20px;
+	max-width: 600px; /* Desafio extra: para manter as duas colunas, mesmo usando auto-fit */
+	display: grid;
+	row-gap: 16px;
+
+	& .campo {
+		display: grid;
+		gap: 6px;
+
+		& label {
+			color: var(--content-primary-color);
+			font-weight: bold;
+		}
+
+		& input,
+		& textarea {
+			max-height: 70px;
+			padding: 8px;
+			height: 35px;
+		}
+
+		&.campo-largo {
+			grid-column: 1 / -1;
+		}
+	}
+	
+	& .acoes {
+		grid-column: 1 / -1;
+		justify-self: end;
+		display: flex;
+		gap: 10px;
+	}
+
+	& button {
+		border-radius: 5px;
+		font-weight: bold;
+		cursor: pointer;
+		border: none;
+		height: 35px;
+		width: 150px;
+		
+		&[type="submit"] {
+			background-color: var(--content-primary-color);
+			color: var(--foreground-color);
+		}
+		
+		&[type="button"] {
+			outline: 1px solid var(--content-primary-color);
+			background-color: var(--background-color);
+			color: var(--content-primary-color);
+		}
+		
+		&:hover,
+		&:focus-visible {
+			outline: 2px solid var(--content-primary-color);
+			background-color: var(--content-primary-color);
+			color: var(--foreground-color);
+		}
+	}
+
+	/* @media (max-width: 600px) { grid-template-columns: 1fr; } */ /* Desafio extra */
+}
