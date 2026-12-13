@@ -1,0 +1,52 @@
+.planos {
+	/* Desafio extra. Alterando o justify-content para space-between, os planos das pontas colam nas laterais do .planos, deixando o .plano-destaque centralizado. Já alterando para space-evenly, todos ficam com a mesma distância entre si e das laterais */
+	grid-template-columns: repeat(3, 240px);
+	justify-content: center;
+	align-content: center;
+	align-items: center;
+	display: grid;
+	height: 480px;
+	gap: 20px;
+
+	& .plano {
+		border: 1px solid var(--content-primary-color);
+		grid-template-rows: auto 1fr auto;
+		border-radius: 10px;
+		padding: 20px 50px;
+		display: grid;
+		
+		& ul {
+			color: var(--content-primary-color);
+			font-style: italic;
+			font-weight: bold;
+			list-style: none;
+			padding: 0;
+		}
+		
+		& .btn {
+			background-color: var(--content-primary-color);
+			color: var(--backgroud-color);
+			text-decoration: none;
+			border-radius: 999px;
+			justify-self: center;
+			padding: 10px 35px;
+			font-weight: bold;
+			margin-top: 15px;
+
+			&:hover,
+			&:focus-visible {
+				outline: 1px solid var(--content-primary-color);
+				background-color: var(--backgroud-color);
+				color: var(--content-primary-color);
+			}
+		}
+
+		&.plano-destaque {
+			background-color: var(--content-primary-color);
+			align-self: stretch;
+
+			& ul { color: var(--backgroud-color); }
+			& .btn { border: 2px solid var(--backgroud-color); }
+		}
+	}
+}
