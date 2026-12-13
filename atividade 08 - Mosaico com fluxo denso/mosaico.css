@@ -1,0 +1,30 @@
+.mosaico {
+	/* O buraco apareceu entre o 6 e o 7 (abaixo do 5) e quando incluído o dense, o item 8 preencheu este buraco indo para trás na sequência (era o próximo item da sequência que cabia naquele espaço, considerando que o item 7 ocupava duas colunas) */
+	/* Desafio extra: como muda a posição dos elementos, o grid-auto-flow com dense pode ser prejudicial para quem navega por teclado ou usa leitor de tela pois o teclado/leitor vai tentar seguir a sequência do HTML, mesmo que o dense tenha mudado ela visualmente (uma solução recente que ainda não está disponível em todos os maiores navegadores é a propriedade reading-flow) */
+	grid-template-columns: repeat(4, 1fr);
+	grid-auto-flow: row dense;
+	grid-auto-rows: 90px;
+	display: grid;
+	gap: 10px;
+	
+	& .item {
+		background-color: var(--content-primary-color);
+		align-content: center;
+		border-radius: 5px;
+		text-align: center;
+		font-weight: bold;
+
+		&:nth-child(2),
+		&:nth-child(7) { grid-column: span 2; }
+		
+		&:nth-child(4),
+		&:nth-child(9) { grid-row: span 2; }
+
+		&:nth-child(6) { grid-area: span 2 / span 2; }
+		&:nth-child(8) {
+			background-color: var(--content-secondary-color);
+			outline: 4px dashed var(--background-color);
+			outline-offset: -3px;
+		}
+	}
+}

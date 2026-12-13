@@ -25,7 +25,7 @@
 		
 		& .btn {
 			background-color: var(--content-primary-color);
-			color: var(--backgroud-color);
+			color: var(--background-color);
 			text-decoration: none;
 			border-radius: 999px;
 			justify-self: center;
@@ -36,7 +36,7 @@
 			&:hover,
 			&:focus-visible {
 				outline: 1px solid var(--content-primary-color);
-				background-color: var(--backgroud-color);
+				background-color: var(--background-color);
 				color: var(--content-primary-color);
 			}
 		}
@@ -45,8 +45,8 @@
 			background-color: var(--content-primary-color);
 			align-self: stretch;
 
-			& ul { color: var(--backgroud-color); }
-			& .btn { border: 2px solid var(--backgroud-color); }
+			& ul { color: var(--background-color); }
+			& .btn { border: 2px solid var(--background-color); }
 		}
 	}
 }
