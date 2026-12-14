@@ -1,0 +1,101 @@
+/* Propriedades utilizadas:
+	grid-area (áreas da .pagina e .projeto-destaque),
+	grid-template-columns (.pagina, .projetos),
+	gap (.projetos), grid-column (h2),
+	column-gap e row-gap (.pagina),
+	grid-template-areas (.pagina),
+	display (.pagina, .projetos),
+	grid-auto-rows (.projetos),
+	align-content (.projeto),
+	align-self (h2)
+*/
+
+.pagina {
+	grid-template-columns: 1fr 320px;
+	grid-template-areas:
+		"cabec cabec"
+		"sobre conta"
+		"proje proje"
+		"rodap rodap";
+	max-width: 1440px;
+	column-gap: 20px;
+	margin: 0 auto;
+	display: grid;
+	row-gap: 8px;
+
+	.cabecalho { grid-area: cabec; }
+	.projetos { grid-area: proje; }
+	.contato { grid-area: conta; }
+	.rodape { grid-area: rodap; }
+	.sobre { grid-area: sobre; }
+
+	& * h2 {
+		grid-column: 1 / -1;
+		align-self: center; /* Centraliza o título da galeria (ele está dentro de uma linha de 120px por conta do grid-auto-rows) */
+	}
+
+	& * p {
+		text-align: justify;
+		
+		& b { color: var(--content-primary-color); }
+	}
+}
+
+.contato {
+	background-color: var(--content-tertiary-color);
+	align-content: center;
+	border-radius: 8px;
+	padding: 25px;
+
+	a {
+		color: var(--foreground-color);
+		text-decoration: none;
+		opacity: 1;
+		
+		&:hover {
+			font-style: italic;
+			opacity: .7;
+		}
+	}
+}
+
+.projetos {
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	grid-auto-rows: 120px;
+	
+	display: grid;
+	gap: 8px;
+	
+	& .projeto {
+		background-color: var(--content-primary-color);
+		align-content: end; /* Para colocar os textos na parte inferior dos containers */
+		border-radius: 3px;
+		line-height: .4;
+		padding: 10px;
+
+		& h3 { font-size: 18px; }
+		& p { font-size: 14px; }
+
+		&.projeto-destaque {
+			background-color: var(--content-secondary-color);
+			grid-area: span 2 / span 2;
+		}
+
+		&:hover {
+			outline: 1px solid var(--content-primary-color);
+			outline-offset: 2px;
+			cursor: pointer;
+
+			&.projeto-destaque { outline-color: var(--content-secondary-color); }
+		}
+	}
+}
+
+@media (max-width: 760px) {
+	.pagina {
+		grid-template-areas: "cabec" "sobre" "proje" "conta" "rodap";
+		grid-template-columns: 1fr;
+	}
+
+	.projetos .projeto.projeto-destaque { grid-area: auto; }
+}
