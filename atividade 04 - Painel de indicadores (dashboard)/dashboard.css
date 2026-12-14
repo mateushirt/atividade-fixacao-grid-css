@@ -1,5 +1,5 @@
 .painel {
-	/* Desafio extra: colocar auto-flow dense não muda nenhum elemento de posição com a estilização atual (repeat 4). Porém, caso tivessem apenas três colunas (repeat 3 ao invés de 4), o card-grafico não caberia ao lado do card-faturamento, fazendo com que outros elementos entrassem ao lado do card-faturamento para suprir esse espaço (sem o dense, simplesmente ficaria um buraco naquela posição) */
+	/* Desafio extra: colocar auto-flow dense não muda nenhum elemento de posição com a estilização atual (repeat 4), porque o único buraco fica ao lado do card 7, e o único card que vem depois dele é o 8, que ocupa as 4 colunas e não cabe ali. Porém, caso tivessem apenas três colunas (repeat 3 ao invés de 4), o card-grafico não caberia ao lado do card-faturamento, fazendo com que outros elementos entrassem ao lado do card-faturamento para suprir esse espaço (sem o dense, simplesmente ficaria um buraco naquela posição) */
 	grid-template-columns: repeat(4, 1fr);
 	grid-auto-flow: row dense;
 	grid-auto-rows: 120px;

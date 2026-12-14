@@ -1,7 +1,8 @@
 .galeria {
-	/* Ao alterar o auto-fit por auto-fill, é possível notar que, ao ter poucos elementos, o auto-fill tenta ocupar todo o espaço do elemento pai, esticando os elementos filho, enquanto o auto-fit apenas os coloca lá quando houver espaço, sem os esticar */
+	/* Ao alterar o auto-fit por auto-fill, é possível notar que, ao ter poucos elementos, o auto-fill mantém as colunas vazias abertas, deixando os elementos filhos no tamanho mínimo e encostados à esquerda, enquanto o auto-fit colapsa as colunas vazias e estica os elementos filho para ocupar todo o espaço do elemento pai */
 	/* grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); */
 	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	grid-auto-rows: 160px;
 	margin-bottom: 28px;
 	display: grid;
 	gap: 14px;
@@ -12,7 +13,6 @@
 		text-align: center;
 		font-weight: bold;
 		font-size: 15px;
-		height: 160px;
 
 		&:first-child { grid-column: span 2; }
 	}
@@ -20,4 +20,9 @@
 	&:nth-child(1) .cartao { background-color: var(--content-primary-color); }
 	&:nth-child(2) .cartao { background-color: var(--content-secondary-color); }
 	&:nth-child(3) .cartao { background-color: var(--content-tertiary-color); }
+
+	@media (max-width: 429px) {
+		/* Desafio extra: com uma coluna só, o span 2 cria uma coluna extra estreita e espreme os cartões seguintes nela, então ele é desfeito */
+		.cartao:first-child { grid-column: auto; }
+	}
 }

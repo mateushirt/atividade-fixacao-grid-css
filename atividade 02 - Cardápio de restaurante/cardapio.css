@@ -1,6 +1,6 @@
 .cardapio {
-	/* A terceira coluna não requer tamanho fixo, pois 1) irá ocupar o restante que sobrou de 2fr+3fr; e 2) seu conteúdo não é tão extenso */
-	/* Desafio extra: */
+	/* A terceira coluna não requer tamanho fixo, pois 1) o auto deixa a coluna com a largura do maior preço; 2) seu conteúdo não é tão extenso; e 3) as colunas de 2fr e 3fr dividem entre si o espaço que sobra depois dela (auto é calculado antes do fr) */
+	/* Desafio extra: se colocado max-content, o grid vai fazer o conteúdo do elemento ficar sempre em uma linha só, e em telas pequenas a grade transborda e cria rolagem horizontal. Se manter como auto, os valores quebram em diferentes linhas quando o conteúdo do elemento é muito extenso e a tela muito pequena */
 	grid-template-columns: 2fr 3fr auto;
 	column-gap: 32px;
 	display: grid;
@@ -14,7 +14,7 @@
 
 	& .preco {
 		color: var(--content-primary-color);
-		justify-self: end;
 		font-style: italic;
+		justify-self: end;
 	}
 }

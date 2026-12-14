@@ -1,5 +1,5 @@
 .planos {
-	/* Desafio extra. Alterando o justify-content para space-between, os planos das pontas colam nas laterais do .planos, deixando o .plano-destaque centralizado. Já alterando para space-evenly, todos ficam com a mesma distância entre si e das laterais */
+	/* Desafio extra: Alterando o justify-content para space-between, os planos das pontas colam nas laterais do .planos, deixando o .plano-destaque centralizado. Já alterando para space-evenly, todos ficam com a mesma distância entre si e das laterais (entre os cartões ainda somam os 20px do gap) */
 	grid-template-columns: repeat(3, 240px);
 	justify-content: center;
 	align-content: center;

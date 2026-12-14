@@ -1,7 +1,10 @@
+body { margin: 0; }
+
 .pagina {
 	min-height: 100vh;
 
 	grid-template-columns: 200px 1fr 160px;
+	grid-template-rows: auto 1fr auto;
 	grid-template-areas:
 		"cab cab cab"
 		"men con anu"
@@ -42,6 +45,7 @@
 	}
 	
 	@media (max-width: 700px) {
+		grid-template-rows: repeat(2, auto) 1fr repeat(2, auto); /* Faz com que o conteúdo fique em destaque em telas menores (senão, quem receberia destaque seria o menu por causa do grid-template-rows: auto 1fr auto) */
 		grid-template-areas: "cab" "men" "con" "anu" "rod";
 		grid-template-columns: 1fr;
 	}
